@@ -1,4 +1,6 @@
 const express = require("express");
+
+// Import controller functions
 const {
     getProducts,
     getProductById,
@@ -7,16 +9,22 @@ const {
     deleteProduct
 } = require("../controllers/products.controller.js");
 
+// Import middleware untuk Bearer Token
 const { authBearer } = require("../middlewares/auth.middleware.js");
 
 const router = express.Router();
 
-router.get("/", getProducts);
-router.get("/:id", getProductById);
+// ---------------------------------------------
+// Public routes (tidak perlu token)
+// ---------------------------------------------
+router.get("/", getProducts);        // Ambil semua produk
+router.get("/:id", getProductById);  // Ambil 1 produk berdasarkan ID
 
-// Protected routes
-router.post("/", authBearer, createProduct);
-router.put("/:id", authBearer, updateProduct);
-router.delete("/:id", authBearer, deleteProduct);
+// ---------------------------------------------
+// Protected routes (wajib menggunakan Bearer Token)
+// ---------------------------------------------
+router.post("/", authBearer, createProduct);     // Tambah produk baru
+router.put("/:id", authBearer, updateProduct);   // Update produk
+router.delete("/:id", authBearer, deleteProduct); // Hapus produk
 
 module.exports = router;
